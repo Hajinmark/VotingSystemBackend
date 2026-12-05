@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VotingSystem.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+336c8f0fd1ebec19ef6ff5e85085994f233dd6b3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+033a52a3716bb438557f98f6c8257a9aaf5011f1")]
 [assembly: System.Reflection.AssemblyProductAttribute("VotingSystem.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VotingSystem.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

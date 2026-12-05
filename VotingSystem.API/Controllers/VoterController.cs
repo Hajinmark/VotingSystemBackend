@@ -20,9 +20,13 @@ namespace VotingSystem.API.Controllers
         }
 
         [HttpGet("FetchUserVoters")]
-        public async Task<ActionResult<List<VoterUsersResponse>>> FetchUserVoters()
+        public async Task<ActionResult<List<VoterUsersResponse>>> FetchUserVoters([FromQuery]GetVotersUserQuery request)
         {
-            var command = new GetVotersUserQuery();
+            var command = new GetVotersUserQuery()
+            {
+                IsDisplayAll = request.IsDisplayAll,
+                ElectionID = request.ElectionID
+            };
 
             var result = await mediator.Send(command);  
             return Ok(result);

@@ -20,7 +20,7 @@ namespace VotingSystem.Application.Features.Voters.Query
         {
             try
             {
-                return await this.voterRepository.FetchUserVoters();
+                return await this.voterRepository.FetchUserVoters(request);
 
             }
             catch

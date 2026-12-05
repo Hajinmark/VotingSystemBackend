@@ -10,5 +10,7 @@ namespace VotingSystem.Application.Features.Voters.Query
 {
     public class GetVotersUserQuery : IRequest<List<VoterUsersDTO>>
     {
+        public Boolean IsDisplayAll { get; set; }
+        public int ? ElectionID { get; set; }
     }
 }

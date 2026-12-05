@@ -11,6 +11,7 @@ using VotingSystem.Application.Contracts.Repositories;
 using VotingSystem.Application.DTO;
 using VotingSystem.Application.DTO.Voters;
 using VotingSystem.Application.Features.Voters.Command;
+using VotingSystem.Application.Features.Voters.Query;
 using VotingSystem.Domain.Entities;
 
 namespace VotingSystem.Persistence.Repositories
@@ -30,43 +31,80 @@ namespace VotingSystem.Persistence.Repositories
             await context.ElectionVoters.AddRangeAsync(request);    
         }
 
-        public async Task<List<VoterUsersDTO>> FetchUserVoters()
+        public async Task<List<VoterUsersDTO>> FetchUserVoters(GetVotersUserQuery request)
         {
-            var query = from u in context.Users
-                        join ud in context.UserDetails
-                            on u.Id equals ud.UserId
-                        join v in context.Voters
-                            on u.Id equals v.UserID
-                        join ev in context.ElectionVoters
-                            on v.ID equals ev.VoterID into VotersTable
-                        where v.Status == "Active"
-                        && v.HasDeleted == 0
-                        && (from r in context.Roles
-                            where r.RoleName.Contains("voter")
-                            select r.RoleId).Contains(u.RoleId)
-                        from ev in VotersTable.DefaultIfEmpty()
-                        select new VoterUsersDTO()
-                        {
-                            UserID = u.Id,
-                            Username = u.Username,   
-                            VoterID = v.ID,
-                            FirstName = ud.FirstName,
-                            LastName = ud.LastName, 
-                            Email = ud.Email,
-                            ElectionID = ev.ElectionID,
-                            Election = (
-                                    from e in context.Elections
-                                    where e.Id == ev.ElectionID
-                                    select e.Title
-                                ).FirstOrDefault() ?? "",
-                            HasVoted = ev.HasVoted != null ? ev.HasVoted : null,
-                            RegisteredAt = ev.RegisteredAt != null ? ev.RegisteredAt.Value : null,
-                        };
+            
+            if(request.IsDisplayAll.Equals(true) && request.ElectionID.HasValue)
+            {
+                var query = from u in context.Users
+                            join ud in context.UserDetails
+                                on u.Id equals ud.UserId
+                            join v in context.Voters
+                                on u.Id equals v.UserID
+                            join ev in context.ElectionVoters
+                                on v.ID equals ev.VoterID into VotersTable
+                            where v.Status == "Active"
+                            && v.HasDeleted == 0
+                            && (from r in context.Roles
+                                where r.RoleName.Contains("voter")
+                                select r.RoleId).Contains(u.RoleId)
+                            from ev in VotersTable.DefaultIfEmpty()
+                            select new VoterUsersDTO()
+                            {
+                                UserID = u.Id,
+                                Username = u.Username,
+                                VoterID = v.ID,
+                                FirstName = ud.FirstName,
+                                LastName = ud.LastName,
+                                Email = ud.Email,
+                                ElectionID = ev.ElectionID,
+                                Election = (
+                                        from e in context.Elections
+                                        where e.Id == ev.ElectionID
+                                        select e.Title
+                                    ).FirstOrDefault() ?? "",
+                                HasVoted = ev.HasVoted != null ? ev.HasVoted : null,
+                                RegisteredAt = ev.RegisteredAt != null ? ev.RegisteredAt.Value : null,
+                            };
 
-            return await query
+                return await query.Where(x => x.ElectionID == null || x.ElectionID != request.ElectionID)
+
                 .Skip((pagination.PageNumber - 1) * pagination.PageSize)
                 .Take(pagination.PageSize)
-                .ToListAsync();  
+                .ToListAsync();
+            }
+
+            else
+            {
+                var query = from u in context.Users
+                            join ud in context.UserDetails
+                                on u.Id equals ud.UserId
+                            join v in context.Voters
+                                on u.Id equals v.UserID
+                            join ev in context.ElectionVoters
+                                on v.ID equals ev.VoterID
+                            join e in context.Elections
+                                on ev.ElectionID equals e.Id
+                            where v.Status == "Active" && v.HasDeleted == 0
+                            select new VoterUsersDTO()
+                            {
+                                UserID = u.Id,
+                                Username = u.Username,
+                                VoterID = v.ID,
+                                FirstName = ud.FirstName,
+                                LastName = ud.LastName,
+                                Email = ud.Email,
+                                ElectionID = ev.ElectionID,
+                                Election = e.Title,
+                                HasVoted = ev.HasVoted != null ? ev.HasVoted : null,
+                                RegisteredAt = ev.RegisteredAt != null ? ev.RegisteredAt.Value : null,
+                            };
+
+                return await query
+               .Skip((pagination.PageNumber - 1) * pagination.PageSize)
+               .Take(pagination.PageSize)
+               .ToListAsync();
+            }
         }
     }
 }
