@@ -23,6 +23,9 @@ namespace VotingSystem.Domain.Entities
         // Navigation Property
         public ICollection<UserElection> UserElections { get; set; } = new List<UserElection>();
         public ICollection<Position> Positions { get; set; } = new List<Position>();
+        public ICollection<CandidateDetails> CandidateDetails { get; set; } = new List<CandidateDetails>();
+        public ICollection<ElectionVoters> ElectionVoters { get; set; } = new List<ElectionVoters>();
+
         public Election(string title, string description, DateTime startDate, DateTime endDate, int status, int createdBy, DateTime createdAt, DateTime updatedAt)
         {
             Title = title;

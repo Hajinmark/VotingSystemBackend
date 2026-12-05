@@ -1,5 +1,209 @@
 [
   {
+    "ContainingType": "VotingSystem.API.Controllers.CandidateController",
+    "Method": "CreateCandidates",
+    "RelativePath": "api/Candidate/CreateCandidates",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "FirstName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "LastName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Photo",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "Email",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Phone",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "ElectionID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "PositionID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Platform",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Status",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "VotingSystem.API.DTO.ResponseEntity",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "VotingSystem.API.Controllers.CandidateController",
+    "Method": "DeleteCandidate",
+    "RelativePath": "api/Candidate/DeleteCandidate",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "CandidateID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "VotingSystem.API.DTO.ResponseEntity",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "VotingSystem.API.Controllers.CandidateController",
+    "Method": "GetAllCandidates",
+    "RelativePath": "api/Candidate/GetAllCandidates",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "candidateName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "election",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "position",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "status",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[VotingSystem.API.DTO.Candidate.AllCandidateListDTO, VotingSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "VotingSystem.API.Controllers.CandidateController",
+    "Method": "UpdateCandidate",
+    "RelativePath": "api/Candidate/UpdateCandidate",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "CandidateID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "FirstName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "LastName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Photo",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "Email",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Phone",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "ElectionID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "PositionID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Platform",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Status",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "VotingSystem.API.DTO.ResponseEntity",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "VotingSystem.API.Controllers.ElectionController",
     "Method": "CreateElection",
     "RelativePath": "api/Election/CreateElection",
@@ -171,6 +375,32 @@
   },
   {
     "ContainingType": "VotingSystem.API.Controllers.PositionController",
+    "Method": "DeletePosition",
+    "RelativePath": "api/Position/DeletePosition",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "positionId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "VotingSystem.API.Controllers.PositionController",
     "Method": "RetrievePositions",
     "RelativePath": "api/Position/RetrievePositions",
     "HttpMethod": "GET",
@@ -186,11 +416,42 @@
         "Name": "PositionName",
         "Type": "System.String",
         "IsRequired": false
+      },
+      {
+        "Name": "ElectionID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[VotingSystem.API.DTO.Positions.GetPositionResponse, VotingSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "VotingSystem.API.Controllers.PositionController",
+    "Method": "UpdatePosition",
+    "RelativePath": "api/Position/UpdatePosition",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "VotingSystem.API.DTO.Positions.UpdatePositionDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -267,5 +528,41 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "VotingSystem.API.Controllers.VoterController",
+    "Method": "AssignVoterElection",
+    "RelativePath": "api/Voter/AssignVoterElection",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "VotingSystem.Application.Features.Voters.Command.AssignVotersCommand",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "VotingSystem.API.Controllers.VoterController",
+    "Method": "FetchUserVoters",
+    "RelativePath": "api/Voter/FetchUserVoters",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[VotingSystem.API.DTO.Voters.VoterUsersResponse, VotingSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   }
 ]

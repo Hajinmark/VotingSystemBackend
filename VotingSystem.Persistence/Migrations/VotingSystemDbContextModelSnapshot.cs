@@ -22,6 +22,85 @@ namespace VotingSystem.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("VotingSystem.Domain.Entities.CandidateDetails", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("CandidateID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ElectionID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Platform")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("PositionID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("CandidateID")
+                        .IsUnique();
+
+                    b.HasIndex("ElectionID");
+
+                    b.HasIndex("PositionID");
+
+                    b.ToTable("CandidateDetails");
+                });
+
+            modelBuilder.Entity("VotingSystem.Domain.Entities.Candidates", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("CandidateNo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageFilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Candidates");
+                });
+
             modelBuilder.Entity("VotingSystem.Domain.Entities.Election", b =>
                 {
                     b.Property<int>("Id")
@@ -61,6 +140,35 @@ namespace VotingSystem.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Elections");
+                });
+
+            modelBuilder.Entity("VotingSystem.Domain.Entities.ElectionVoters", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int?>("ElectionID")
+                        .HasColumnType("int");
+
+                    b.Property<byte?>("HasVoted")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("RegisteredAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("VoterID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("ElectionID");
+
+                    b.HasIndex("VoterID");
+
+                    b.ToTable("ElectionVoters");
                 });
 
             modelBuilder.Entity("VotingSystem.Domain.Entities.Position", b =>
@@ -202,6 +310,86 @@ namespace VotingSystem.Persistence.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("VotingSystem.Domain.Entities.Voters", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte>("HasDeleted")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("VoterNo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("UserID")
+                        .IsUnique();
+
+                    b.ToTable("Voters");
+                });
+
+            modelBuilder.Entity("VotingSystem.Domain.Entities.CandidateDetails", b =>
+                {
+                    b.HasOne("VotingSystem.Domain.Entities.Candidates", "Candidates")
+                        .WithOne("CandidateDetails")
+                        .HasForeignKey("VotingSystem.Domain.Entities.CandidateDetails", "CandidateID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VotingSystem.Domain.Entities.Election", "Elections")
+                        .WithMany("CandidateDetails")
+                        .HasForeignKey("ElectionID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VotingSystem.Domain.Entities.Position", "Positions")
+                        .WithMany("CandidateDetails")
+                        .HasForeignKey("PositionID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Candidates");
+
+                    b.Navigation("Elections");
+
+                    b.Navigation("Positions");
+                });
+
+            modelBuilder.Entity("VotingSystem.Domain.Entities.ElectionVoters", b =>
+                {
+                    b.HasOne("VotingSystem.Domain.Entities.Election", "Election")
+                        .WithMany("ElectionVoters")
+                        .HasForeignKey("ElectionID");
+
+                    b.HasOne("VotingSystem.Domain.Entities.Voters", "Voters")
+                        .WithMany("ElectionVoter")
+                        .HasForeignKey("VoterID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Election");
+
+                    b.Navigation("Voters");
+                });
+
             modelBuilder.Entity("VotingSystem.Domain.Entities.Position", b =>
                 {
                     b.HasOne("VotingSystem.Domain.Entities.Election", "Election")
@@ -254,11 +442,37 @@ namespace VotingSystem.Persistence.Migrations
                     b.Navigation("Roles");
                 });
 
+            modelBuilder.Entity("VotingSystem.Domain.Entities.Voters", b =>
+                {
+                    b.HasOne("VotingSystem.Domain.Entities.Users", "Users")
+                        .WithOne("Voters")
+                        .HasForeignKey("VotingSystem.Domain.Entities.Voters", "UserID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("VotingSystem.Domain.Entities.Candidates", b =>
+                {
+                    b.Navigation("CandidateDetails")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("VotingSystem.Domain.Entities.Election", b =>
                 {
+                    b.Navigation("CandidateDetails");
+
+                    b.Navigation("ElectionVoters");
+
                     b.Navigation("Positions");
 
                     b.Navigation("UserElections");
+                });
+
+            modelBuilder.Entity("VotingSystem.Domain.Entities.Position", b =>
+                {
+                    b.Navigation("CandidateDetails");
                 });
 
             modelBuilder.Entity("VotingSystem.Domain.Entities.Roles", b =>
@@ -271,6 +485,13 @@ namespace VotingSystem.Persistence.Migrations
                     b.Navigation("UserDetails");
 
                     b.Navigation("UserElections");
+
+                    b.Navigation("Voters");
+                });
+
+            modelBuilder.Entity("VotingSystem.Domain.Entities.Voters", b =>
+                {
+                    b.Navigation("ElectionVoter");
                 });
 #pragma warning restore 612, 618
         }

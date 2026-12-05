@@ -27,6 +27,10 @@ namespace VotingSystem.Persistence
         public DbSet<Election> Elections { get; set; }  
         public DbSet<Position> Positions { get; set; }  
         public DbSet<UserElection> UserElections { get; set; }
+        public DbSet<Candidates> Candidates { get; set; }
+        public DbSet<CandidateDetails> CandidateDetails { get; set; }
+        public DbSet<Voters> Voters { get; set; }
+        public DbSet<ElectionVoters> ElectionVoters { get; set; }   
 
     }
 }

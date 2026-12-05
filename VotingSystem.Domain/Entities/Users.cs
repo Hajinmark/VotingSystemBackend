@@ -20,8 +20,8 @@ namespace VotingSystem.Domain.Entities
         // Navigation Property
         public UserDetails ? UserDetails { get; set; }
         public Roles? Roles { get; set; }
-        //public ICollection<Election> Elections { get; set; }  = new List<Election>();
         public ICollection<UserElection> UserElections { get; set; } = new List<UserElection>();
+        public Voters ? Voters { get; set; }
         public Users(string username, string passwordHash, int roleid)
         {
             Username = username;

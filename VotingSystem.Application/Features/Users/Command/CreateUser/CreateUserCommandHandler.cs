@@ -41,7 +41,7 @@ namespace VotingSystem.Application.Features.Users.Command.CreateUser
                     (
                         request.Username,
                         password,
-                        request.RoleId == 0 ? 1 : request.RoleId
+                        request.RoleId = await this.userRepository.GetRole(request.Role ?? "")
                     );
 
                     // UserDetails
@@ -51,6 +51,22 @@ namespace VotingSystem.Application.Features.Users.Command.CreateUser
                         request.LastName,
                         request.Email
                     );
+
+                    
+                    // Voters
+                    if (request.Role != null && request.Role.Contains("voter"))
+                    {
+                        user.Voters = new Domain.Entities.Voters
+                        {
+                            UserID = user.Id,
+                            VoterNo = await this.userRepository.GenerateVoterNo(),
+                            Status = "Active",
+                            HasDeleted = 0,
+                            CreatedAt = DateTime.UtcNow,
+                            UpdatedAt = DateTime.UtcNow,
+                        };
+                    }
+                   
 
                     await this.userRepository.Add(user);
                     await this.unitOfWork.Commit();
@@ -84,5 +100,6 @@ namespace VotingSystem.Application.Features.Users.Command.CreateUser
             string hashed = hasher.HashPassword(null, password);
             return hashed;
         }
+
     }
 }

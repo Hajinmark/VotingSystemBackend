@@ -20,6 +20,41 @@ namespace VotingSystem.Persistence.Repositories
             this.context = context;
         }
 
+        public async Task<string> GenerateVoterNo()
+        {
+            var hasData = await this.context.Users.AnyAsync();
+            var lastData = await this.context.Voters
+                .OrderByDescending(x => x.ID)
+                .FirstOrDefaultAsync();
+            string voterNo = "";
+
+            if (!hasData)
+                return voterNo = "VTR-001";
+
+            if (lastData != null)
+            {
+                string nextCount = lastData.VoterNo.Substring(4) ?? string.Empty;
+
+                int number = int.Parse(nextCount) + 1;
+
+                voterNo = "VTR-" + number.ToString("D3");
+            }
+
+            return voterNo;
+
+        }
+
+        public async Task<int> GetRole(string role)
+        {
+            var roles = await context.Roles
+                .FirstOrDefaultAsync(x => x.RoleName.Contains(role));
+
+            if (roles == null)
+                return 0;
+
+            return roles.RoleId;
+        }
+
         public async Task<UsersDTO> GetByUsername(string username)
         {
             

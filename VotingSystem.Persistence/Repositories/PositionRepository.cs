@@ -8,6 +8,7 @@ using VotingSystem.Application.Contracts.Repositories;
 using VotingSystem.Application.DTO.Elections;
 using VotingSystem.Application.DTO.Positions;
 using VotingSystem.Application.Exceptions;
+using VotingSystem.Application.Features.Positions.Command.NewFolder;
 using VotingSystem.Application.Features.Positions.Query.GetPositions;
 using VotingSystem.Domain.Entities;
 using VotingSystem.Domain.Enums;
@@ -20,6 +21,27 @@ namespace VotingSystem.Persistence.Repositories
         public PositionRepository(VotingSystemDbContext context) : base(context)
         {
             this.context = context;
+        }
+
+        public async Task<string> DeletePosition(int positionId)
+        {
+            try
+            {
+                string message = "";
+                var isPositionIdExist = await context.Positions.FindAsync(positionId);
+
+                if (isPositionIdExist == null)
+                    return message = "Position ID does not exist";
+
+                context.Positions.Remove(isPositionIdExist);
+
+                return message = "Position ID Deleted";
+            }
+            catch
+            {
+                throw;
+            }
+           
         }
 
         public async Task<PositionValidationResult> IsElectionPositionExist(int electionId, string positionName, int displayOrder)
@@ -83,9 +105,57 @@ namespace VotingSystem.Persistence.Repositories
                 query = query.Where(x => x.ElectionName.Contains(data.ElectionName ?? ""));
 
             if (!string.IsNullOrEmpty(data.PositionName))
-                query = query.Where(x => x.PositionName == data.PositionName);
+                query = query.Where(x => x.PositionName.Contains(data.PositionName ?? ""));
+
+            if (data.ElectionID.HasValue)
+                query = query.Where(x => x.ElectionID == data.ElectionID);
 
             return await query.ToListAsync();
+        }
+
+        public async Task<string> UpdatePosition(UpdatePositionCommand request)
+        {
+            var position = await context.Positions
+                .Include(e => e.Election)
+                .FirstOrDefaultAsync(x => x.Id == request.PositionID);
+
+            var displayNo = 0;
+
+            int isDuplicate = await CheckDuplicateDisplayNo(position!.ElectionId, request.DisplayOrder);
+
+            if (position == null)
+                return "Position does not exist";
+
+            if (position.DisplayOrder != request.DisplayOrder)
+            {
+                if (isDuplicate == 0)
+                    displayNo = request.DisplayOrder;
+
+                else
+                    throw new Exception("Duplicate Display Order No in "+position.Election.Title);
+            }
+
+            else
+                displayNo = position.DisplayOrder;
+
+            position.Name = request.PositionName;
+            position.Description = request.Description;
+            position.DisplayOrder = displayNo;
+
+            return "Position update";
+        }
+
+        private async Task<int> CheckDuplicateDisplayNo(int electionID, int displayOrder)
+        {
+            var position = await context.Positions
+                .AnyAsync(x => x.ElectionId == electionID && x.DisplayOrder == displayOrder);
+
+            // The Display Order is Exist in Election ID 
+            if (position)
+                return 1;
+
+            else
+                return 0;
         }
     }
 }

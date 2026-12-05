@@ -65,6 +65,7 @@ app.UseSwagger();
 app.UseSwaggerUI();
 app.UseCustomExceptionHandler();
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseCors("AllowOrigins");
 app.UseAuthorization();
 //app.UseDeveloperExceptionPage();

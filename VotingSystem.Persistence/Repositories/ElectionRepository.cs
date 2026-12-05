@@ -84,10 +84,7 @@ namespace VotingSystem.Persistence.Repositories
         {
             try
             {
-               
                 var query = from election in this.context.Elections
-                            join users in this.context.Users
-                            on election.CreatedBy equals users.Id
                             select new GetElectionResponse
                             {
                                 ElectionId = election.Id,
@@ -98,7 +95,11 @@ namespace VotingSystem.Persistence.Repositories
                                 ElectionStatus = election.Status,
                                 StatusName = ((ElectionStatus)election.Status).ToString(),
                                 CreatedBy = election.CreatedBy,
-                                CreatedByName = users.Username,
+                                CreatedByName = (
+                                    from u in context.Users
+                                    where u.Id == election.CreatedBy
+                                    select u.Username
+                                ).FirstOrDefault() ?? "",
                                 CreatedAt = election.CreatedAt.ToString("MMMM d, yyyy hh:mm tt"),
                                 UpdatedAt = election.UpdatedAt.ToString("MMMM d, yyyy hh:mm tt"),
                                 Period = election.StartDate.ToString("MMMM d, yyyy hh:mm tt") + " - " + election.EndDate.ToString("MMMM d, yyyy hh:mm tt")

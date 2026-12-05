@@ -12,5 +12,6 @@ namespace VotingSystem.Application.Features.Positions.Query.GetPositions
     {
         public string ? ElectionName { get; set; }
         public string ? PositionName { get; set; }
+        public int ? ElectionID { get; set; } 
     }
 }

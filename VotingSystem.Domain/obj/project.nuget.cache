@@ -1,8 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "wYbtgof9hZY=",
+  "dgSpecHash": "AaCadS8wZB4=",
   "success": true,
   "projectFilePath": "C:\\Users\\markg\\Desktop\\PersonalProject\\VotingSystem\\VotingSystem.Domain\\VotingSystem.Domain.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\markg\\.nuget\\packages\\microsoft.aspnetcore.http.features\\2.3.0\\microsoft.aspnetcore.http.features.2.3.0.nupkg.sha512",
+    "C:\\Users\\markg\\.nuget\\packages\\microsoft.extensions.primitives\\8.0.0\\microsoft.extensions.primitives.8.0.0.nupkg.sha512"
+  ],
   "logs": []
 }

@@ -22,3 +22,4 @@ C:\Users\markg\Documents\Programming\PersonalProject\VotingSystem\VotingSystem.D
 C:\Users\markg\Documents\Programming\PersonalProject\VotingSystem\VotingSystem.Domain\obj\Debug\net9.0\refint\VotingSystem.Domain.dll
 C:\Users\markg\Documents\Programming\PersonalProject\VotingSystem\VotingSystem.Domain\obj\Debug\net9.0\VotingSystem.Domain.pdb
 C:\Users\markg\Documents\Programming\PersonalProject\VotingSystem\VotingSystem.Domain\obj\Debug\net9.0\ref\VotingSystem.Domain.dll
+C:\Users\markg\Desktop\PersonalProject\VotingSystem\VotingSystem.Domain\obj\Debug\net9.0\VotingSystem.Domain.csproj.AssemblyReference.cache

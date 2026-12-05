@@ -12,5 +12,7 @@ namespace VotingSystem.Application.Contracts.Repositories
     {
         Task<string> IsEmailOrUsernameExist(string ?username, string ? email);
         Task<UsersDTO> GetByUsername(string username);
+        Task<int> GetRole(string role);
+        Task<string> GenerateVoterNo();
     }
 }

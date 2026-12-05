@@ -27,6 +27,8 @@ namespace VotingSystem.Persistence
             services.AddScoped<IRoleRepository, RoleRepository>();
             services.AddScoped<IElectionRepository, ElectionRepository>();
             services.AddScoped<IPositionRepository, PositionRepository>();
+            services.AddScoped<ICandidateRepository, CandidateRepository>();
+            services.AddScoped<IVoterRepository, VoterRepository>();
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
             return services;

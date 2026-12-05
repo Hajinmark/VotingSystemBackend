@@ -13,13 +13,14 @@ namespace VotingSystem.Domain.Entities
         public int Id { get; set; }
         public int ElectionId { get; set; } // FK of Election
         public string Name { get; set; } = null!;
-        public string ? Description { get; set; }
+        public string? Description { get; set; }
         public int DisplayOrder { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
         // Navigation Property
         public Election Election { get; set; } = null!;
+        public ICollection<CandidateDetails> CandidateDetails { get; set; } = new List<CandidateDetails>();
 
     }
 }

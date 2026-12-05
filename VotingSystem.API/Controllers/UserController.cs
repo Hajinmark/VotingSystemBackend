@@ -20,7 +20,7 @@ namespace VotingSystem.API.Controllers
 
         [HttpPost("CreateNewUser")]
         public async Task<ActionResult<string>> CreateNewUser(DTO.Users.UsersDTO request)
-        {
+         {
             var command = new CreateUserCommand()
             {
                 Username = request.Username,
@@ -29,6 +29,7 @@ namespace VotingSystem.API.Controllers
                 FirstName = request.UserDetails.FirstName,
                 LastName = request.UserDetails.LastName,
                 Email = request.UserDetails.Email,
+                Role = request.Role
             };
 
            var result = await mediator.Send(command);
